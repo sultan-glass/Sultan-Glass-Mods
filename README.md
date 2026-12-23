@@ -37,9 +37,9 @@
 | <img src="images/task-manager.png" alt="Task Manager"> | <img src="images/folders.png" alt="Plain Folders*"> |
 
 <p align="center">
-  <img src="images/menu-and-taskbar.png" alt="Context menu, volume bar, and the bin beside the network icon">
+  <img src="images/menu-and-taskbar.png" alt="Context menu, volume bar, the bin beside the network icon, and quick settings with the brightness slider">
   <br>
-  <sub>Context menu, volume bar, and the bin beside the network icon</sub>
+  <sub>Context menu, volume bar, the bin beside the network icon, and quick settings with the brightness slider</sub>
 </p>
 
 <p align="center"><sub>Except for Discord, these are real screenshots over a drawn wallpaper, from a Russian Windows. Account details and program names are painted over.<br>* The mod only changes the folder icons. The window itself is blurred by <a href="https://github.com/Maplespe/ExplorerBlurMica">ExplorerBlurMica</a>, which is not part of this set.</sub></p>

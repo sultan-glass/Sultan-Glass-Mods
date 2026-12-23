@@ -37,9 +37,9 @@
 | <img src="images/task-manager.png" alt="Диспетчер задач"> | <img src="images/folders.png" alt="Plain Folders*"> |
 
 <p align="center">
-  <img src="images/menu-and-taskbar.png" alt="Контекстное меню, полоска громкости и корзина рядом со значком сети">
+  <img src="images/menu-and-taskbar.png" alt="Контекстное меню, полоска громкости, корзина рядом со значком сети и быстрые настройки с яркостью">
   <br>
-  <sub>Контекстное меню, полоска громкости и корзина рядом со значком сети</sub>
+  <sub>Контекстное меню, полоска громкости, корзина рядом со значком сети и быстрые настройки с яркостью</sub>
 </p>
 
 <p align="center"><sub>Кроме Discord, это настоящие снимки поверх нарисованных обоев. Данные аккаунта и названия программ закрашены.<br>* Мод меняет только значки папок. Само окно размывает <a href="https://github.com/Maplespe/ExplorerBlurMica">ExplorerBlurMica</a>, в набор она не входит.</sub></p>
