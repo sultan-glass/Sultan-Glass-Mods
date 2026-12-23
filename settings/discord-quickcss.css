@@ -1,0 +1,25 @@
+/* SULTAN-ACRYLIC-START: see-through background like File Explorer */
+html, body, #app-mount { background: transparent !important; }
+/* Darkness, same as ExplorerBlurMica (75 of 255). Smaller number = clearer. */
+#app-mount { background: rgb(0 0 0 / 0.29) !important; }
+
+.theme-dark, .theme-darker, .theme-midnight {
+  --background-base-lowest: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-low: transparent !important;
+  --chat-background: transparent !important;
+  --chat-background-default: rgb(255 255 255 / 0.06) !important;
+}
+
+/* Menus, pop-ups and dialogs stay solid so they can be read. */
+[class*="layerContainer"],
+[class*="layerContainer"] .theme-dark,
+[class*="layerContainer"] .theme-darker,
+[class*="layerContainer"] .theme-midnight {
+  --background-base-lowest: var(--background-surface-high) !important;
+  --background-base-lower: var(--background-surface-high) !important;
+  --background-base-low: var(--background-surface-high) !important;
+  --chat-background: var(--background-surface-high) !important;
+  --chat-background-default: var(--background-surface-highest) !important;
+}
+/* SULTAN-ACRYLIC-END */
