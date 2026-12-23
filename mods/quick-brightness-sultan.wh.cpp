@@ -2,7 +2,7 @@
 // @id              quick-brightness-sultan
 // @name            Quick Settings Brightness [Sultan]
 // @description     Adds the monitor's brightness above the volume in the Windows 11 quick settings
-// @version         1.0.3
+// @version         1.0.4
 // @author          Sultan
 // @include         ShellHost.exe
 // @architecture    x86-64
@@ -339,11 +339,14 @@ static DWORD WINAPI Advise(LPVOID p) {
 // {0D3B0B0F-6B43-4D0C-8F0B-2A8E3B8C5D17}
 static constexpr CLSID kTap = {0x0d3b0b0f, 0x6b43, 0x4d0c, {0x8f, 0x0b, 0x2a, 0x8e, 0x3b, 0x8c, 0x5d, 0x17}};
 
+static HANDLE g_site;  // XAML has accepted the mod.
+
 struct Tap : winrt::implements<Tap, IObjectWithSite, winrt::non_agile> {
     winrt::com_ptr<IUnknown> site;
     HRESULT STDMETHODCALLTYPE SetSite(IUnknown* s) override {
         site.copy_from(s);
         if (site) {
+            SetEvent(g_site);
             FreeLibrary(Self());  // Taken by InitializeXamlDiagnosticsEx.
             if (auto d = site.try_as<IXamlDiagnostics>()) {
                 // Advising on this thread hangs.
@@ -379,6 +382,12 @@ static bool Join() {
     auto init = xaml ? (decltype(&InitializeXamlDiagnosticsEx))GetProcAddress(xaml, "InitializeXamlDiagnosticsEx") : nullptr;
     WCHAR path[MAX_PATH];
     if (!init || !GetModuleFileNameW(Self(), path, MAX_PATH)) return false;
+    // XAML keeps only one request: the mods of this process take turns, otherwise they push each other out.
+    WCHAR turnName[64];
+    wsprintfW(turnName, L"Local\\SultanXamlTurn%u", GetCurrentProcessId());
+    HANDLE turn = CreateMutexW(nullptr, FALSE, turnName);
+    DWORD got = turn ? WaitForSingleObject(turn, 5000) : WAIT_FAILED;
+    ResetEvent(g_site);
     HRESULT hr = E_FAIL;
     for (int i = 1; i <= 10000; i++) {
         WCHAR name[64];
@@ -386,6 +395,9 @@ static bool Join() {
         hr = init(name, GetCurrentProcessId(), L"", path, kTap, nullptr);
         if (hr != HRESULT_FROM_WIN32(ERROR_NOT_FOUND)) break;
     }
+    if (SUCCEEDED(hr)) WaitForSingleObject(g_site, 2000);
+    if (got == WAIT_OBJECT_0 || got == WAIT_ABANDONED) ReleaseMutex(turn);
+    if (turn) CloseHandle(turn);
     Wh_Log(L"Inject: %08X", hr);
     return SUCCEEDED(hr);
 }
@@ -401,6 +413,17 @@ static HWND FindPanel() {
         return FALSE;
     }, (LPARAM)&found);
     return found;
+}
+
+// True when the mod is unloaded. Ends early while the panel is open without the row.
+static bool Pause(DWORD wait) {
+    if (g_there) return WaitForSingleObject(g_stop, wait) != WAIT_TIMEOUT;
+    for (DWORD t = 0; t < wait; t += 250) {
+        if (WaitForSingleObject(g_stop, 250) != WAIT_TIMEOUT) return true;
+        HWND panel = g_there || t < 500 ? nullptr : FindPanel();
+        if (g_there || (panel && IsWindowVisible(panel))) return false;
+    }
+    return false;
 }
 
 // The panel's window gives no sign of opening, and at sign-in both joining it and asking the
@@ -421,7 +444,7 @@ static DWORD WINAPI Watch(LPVOID) {
             continue;
         }
         wait = std::min<DWORD>(wait * 2, 60000);
-    } while (WaitForSingleObject(g_stop, wait) == WAIT_TIMEOUT);
+    } while (!Pause(wait));
     CoUninitialize();
     return 0;
 }
@@ -431,7 +454,8 @@ static HANDLE g_worker;
 BOOL Wh_ModInit() {
     g_stop = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
-    return g_stop && g_wake;
+    g_site = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    return g_stop && g_wake && g_site;
 }
 
 void Wh_ModAfterInit() {

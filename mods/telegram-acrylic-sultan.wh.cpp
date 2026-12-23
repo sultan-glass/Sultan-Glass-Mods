@@ -2,7 +2,7 @@
 // @id              telegram-acrylic-sultan
 // @name            Telegram Acrylic [Sultan]
 // @description     Acrylic background for Telegram Desktop, text and pictures stay solid
-// @version         1.25.1
+// @version         1.26.1
 // @author          Sultan
 // @include         Telegram.exe
 // @compilerOptions -ldwmapi -lgdi32 -luser32
@@ -298,7 +298,7 @@ static bool EnsureBuffer(HDC ref, int w, int h) {
 
 // p = bg * (1 - k) + fg * k. Replaces bg by see-through black, so the edges of
 // letters stay smooth.
-static DWORD Convert(DWORD p) {
+static DWORD Convert(DWORD p, int darkness) {
     int r = p >> 16 & 255, g = p >> 8 & 255, b = p & 255;
     int best = 256;
     Rgb bg{};
@@ -315,34 +315,48 @@ static DWORD Convert(DWORD p) {
     }
     int k = best * 255 / g_tolerance;
     int inv = 255 - k;
-    int a = k + inv * g_darkness / 255;
+    int a = k + inv * darkness / 255;
     r = std::clamp(r - bg.r * inv / 255, 0, a);
     g = std::clamp(g - bg.g * inv / 255, 0, a);
     b = std::clamp(b - bg.b * inv / 255, 0, a);
     return (DWORD)a << 24 | r << 16 | g << 8 | b;
 }
 
-// Popup text: the theme's dim gray and blue become white. Other colors, like
-// emoji, stay.
-static DWORD ConvertPopup(DWORD p) {
+// See-through like the other notifications, but dark enough for white letters
+// over a light window.
+constexpr int kPopupDarkness = 100;
+
+// Popup text: the theme's dim gray and blue become soft white. Other colors,
+// like emoji, stay.
+static DWORD ConvertPopup(DWORD p, int darkness) {
     constexpr int bg[3] = {0x17, 0x21, 0x2B};
-    constexpr int gray[3] = {0x7F, 0x91, 0xA4}, blue[3] = {0x73, 0xB9, 0xF5};
+    constexpr int fg[2][3] = {{0x7F, 0x91, 0xA4}, {0x73, 0xB9, 0xF5}};
+    constexpr int ink[3] = {0xF2, 0xF5, 0xF8};
     int d[3] = {(int)(p >> 16 & 255) - bg[0], (int)(p >> 8 & 255) - bg[1],
                 (int)(p & 255) - bg[2]};
-    bool isBlue = d[2] * 10 > d[0] * 16 + 100;
-    const int* fg = isBlue ? blue : gray;
-    int sum = 0;
-    for (int i = 0; i < 3; i++) {
-        int k = d[i] * 255 / (fg[i] - bg[i]);
-        if (k < -6 || k > 280) {
-            return Convert(p);
+    int first = d[2] * 10 > d[0] * 16 + 100;
+    // The edge of a blue letter can look gray and the other way round, so the
+    // second color is tried before the pixel is taken for a picture.
+    for (int n = 0; n < 2; n++) {
+        const int* f = fg[first ^ n];
+        int sum = 0;
+        bool text = true;
+        for (int i = 0; i < 3; i++) {
+            int k = d[i] * 255 / (f[i] - bg[i]);
+            text = text && k >= -6 && k <= 280;
+            sum += std::clamp(k, 0, 255);
         }
-        sum += std::clamp(k, 0, 255);
+        if (text) {
+            // ClearType spreads the three coverages, so use their average.
+            // Thin letters get a little more weight.
+            int cover = sum / 3;
+            cover += cover * (255 - cover) / 255 * 6 / 10;
+            int a = cover + (255 - cover) * darkness / 255;
+            return (DWORD)a << 24 | cover * ink[0] / 255 << 16 |
+                   cover * ink[1] / 255 << 8 | cover * ink[2] / 255;
+        }
     }
-    // ClearType spreads the three coverages, so use their average.
-    int cover = sum / 3;
-    int a = cover + (255 - cover) * g_darkness / 255;
-    return (DWORD)a << 24 | cover << 16 | cover << 8 | cover;
+    return Convert(p, darkness);
 }
 
 static BOOL WINAPI BitBlt_Hook(HDC dst, int x, int y, int w, int h, HDC src,
@@ -369,18 +383,20 @@ static BOOL WINAPI BitBlt_Hook(HDC dst, int x, int y, int w, int h, HDC src,
                         textLeft = 76 * dpi / 96 - x;
                         textTop = 28 * dpi / 96 - y;
                     }
-                    DWORD last = 0, lastOut = Convert(0);
+                    int darkness =
+                        popup ? kPopupDarkness : g_darkness;
+                    DWORD last = 0, lastOut = Convert(0, darkness);
                     for (int j = 0; j < h; j++) {
                         DWORD* row = g_bits + (size_t)j * g_w;
                         for (int i = 0; i < w; i++) {
                             DWORD c = row[i] & 0xFFFFFF;
                             if (popup && g_textMode && i >= textLeft && j >= textTop) {
-                                row[i] = ConvertPopup(c);
+                                row[i] = ConvertPopup(c, darkness);
                                 continue;
                             }
                             if (c != last) {
                                 last = c;
-                                lastOut = Convert(c);
+                                lastOut = Convert(c, darkness);
                             }
                             row[i] = lastOut;
                         }
