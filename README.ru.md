@@ -1,14 +1,26 @@
-# Sultan Glass Mods
+<p align="center">
+  <img src="images/banner.png" alt="Sultan Glass Mods" width="100%">
+</p>
 
-**Прозрачные Telegram, меню, «Параметры», Диспетчер задач и другое для Windows 11.** Набор модов для [Windhawk](https://windhawk.net).
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows%2011-2B5278?style=flat-square" alt="Windows 11">
+  <a href="https://windhawk.net"><img src="https://img.shields.io/badge/Windhawk-1.7.3%2B-3B73A3?style=flat-square&labelColor=1D2D3F" alt="Windhawk 1.7.3+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Лицензия-GPL--3.0-3B73A3?style=flat-square&labelColor=1D2D3F" alt="GPL-3.0"></a>
+</p>
 
-[English](README.md) · **Русский**
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Русский</b></p>
 
-![Telegram до и после](images/telegram-before-after.png)
+<p align="center">Двенадцать модов <a href="https://windhawk.net">Windhawk</a> для Telegram, Discord, меню, «Параметров», Диспетчера задач и панели задач.<br>Фон становится прозрачным, буквы остаются чёткими. Берите только то, что нравится.</p>
 
-*Слева обычная тёмная тема Telegram, справа с модом. Переписка и обои нарисованы для примера, цвета настоящие, из самого мода.*
+<p align="center"><a href="#моды">Моды</a> &nbsp;·&nbsp; <a href="#установка">Установка</a> &nbsp;·&nbsp; <a href="#подробности">Подробности</a> &nbsp;·&nbsp; <a href="#лицензия-и-благодарности">Лицензия и благодарности</a></p>
 
-## Что внутри
+<p align="center">
+  <img src="images/telegram-before-after.png" alt="Telegram" width="100%">
+  <br>
+  <sub>Слева обычная тёмная тема, справа с модом. Переписка и обои нарисованы, цвета настоящие, из самого мода.</sub>
+</p>
+
+## Моды
 
 ### Сделано для этого набора
 
@@ -21,7 +33,7 @@
 | [Quick Settings Brightness](mods/quick-brightness-sultan.wh.cpp) | Яркость внешнего монитора над громкостью (Win+A). Монитор должен поддерживать DDC/CI |
 | [Tray Bin Beside Network](mods/tray-bin-sultan.wh.cpp) | Корзина MiniBin стоит рядом со значком сети |
 | [Plain Folders](mods/plain-folders-sultan.wh.cpp) | Папки выглядят одинаково при любом размере, без картинки содержимого |
-| [Folder Sound](mods/folder-sound-sultan.wh.cpp) | Звуки новых окон папок, «Обновить», печати, колёсика и окон. [Прочитайте пояснение](#звуки) |
+| [Folder Sound](mods/folder-sound-sultan.wh.cpp) | Звуки новых окон папок, «Обновить», печати, колёсика и окон. Замечает нажатия клавиш, чтобы сыграть звук, но [не сохраняет и не отправляет их](#подробности) |
 
 ### Изменённые версии чужих модов
 
@@ -36,12 +48,6 @@
 
 Об ошибках в этих версиях пишите сюда, а не авторам оригиналов.
 
-## Что нужно
-
-- Windows 11, 64 бита. Проверено на одном компьютере с Windows 11 Pro, сборка 26300. На других сборках что-то может отличаться.
-- [Windhawk](https://windhawk.net) 1.7.3 или новее.
-- Включённые эффекты прозрачности: Параметры → Персонализация → Цвета.
-
 ## Установка
 
 Берите только те моды, которые нравятся. Они работают отдельно друг от друга.
@@ -50,13 +56,25 @@
 2. Откройте мод в папке [mods](mods) и нажмите **Copy raw file**.
 3. В Windhawk нажмите **Create a New Mod** (создать новый мод), сотрите пример и вставьте код.
 4. Нажмите **Compile Mod**, затем **Exit Editing Mode**.
-5. Если для мода есть файл в следующем разделе, вставьте его текст на вкладке мода **Advanced** в поле **Mod settings** и сохраните.
+5. Если для мода есть файл в разделе [Подробности](#подробности), вставьте его текст на вкладке мода **Advanced** в поле **Mod settings** и сохраните.
 
 Если оригинал изменённого мода уже стоит, сначала выключите его.
 
 **Удаление:** выключите или удалите мод в Windhawk. Файлы Windows и программ моды не меняют.
 
-## Настройки
+## Подробности
+
+<details>
+<summary><b>Что нужно</b></summary>
+
+- Windows 11, 64 бита. Проверено на одном компьютере с Windows 11 Pro, сборка 26300. На других сборках что-то может отличаться.
+- [Windhawk](https://windhawk.net) 1.7.3 или новее.
+- Включённые эффекты прозрачности: Параметры → Персонализация → Цвета.
+
+</details>
+
+<details>
+<summary><b>Готовые настройки</b></summary>
 
 | Для чего | Файл |
 | --- | --- |
@@ -67,7 +85,10 @@
 | [Windows 11 Notification Center Styler](https://windhawk.net/mods/windows-11-notification-center-styler) (оригинал от m417z) | [notification-center-styler.json](settings/notification-center-styler.json) |
 | Discord через Vencord | [discord-quickcss.css](settings/discord-quickcss.css), вставить в QuickCSS и выбрать материал окна acrylic |
 
-## Цвета Telegram
+</details>
+
+<details>
+<summary><b>Цвета Telegram</b></summary>
 
 Мод рассчитан на обычную **ночную** тему Telegram Desktop. Для другой темы впишите её цвета фона в настройки мода.
 
@@ -77,17 +98,25 @@
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -target:winexe -win32icon:tools\telegram-colors\colors.ico -out:telegram-colors.exe tools\telegram-colors\colors.cs
 ```
 
-## Звуки
+</details>
+
+<details>
+<summary><b>Folder Sound: приватность и файлы звуков</b></summary>
 
 Чтобы озвучивать печать, мод Folder Sound замечает нажатия клавиш во всех программах. **Какие клавиши вы нажимаете, он не сохраняет и никуда не отправляет.** Это можно проверить в [коде](mods/folder-sound-sultan.wh.cpp). Антивирус всё равно может предупредить.
 
 Самих звуков в наборе нет. Впишите путь к своему файлу `.wav` в значение по умолчанию раздела `HKEY_CURRENT_USER\AppEvents\Schemes\Apps\Explorer\<событие>\.Current`. События: `Navigating`, `SultanRefresh`, `SultanTyping`, `SultanWheel`, `SultanMinimize`, `SultanRestore`, `SultanClose`, `SultanLangEn`, `SultanLangRu`. Событие без файла молчит.
 
-## Полезно знать
+</details>
+
+<details>
+<summary><b>Полезно знать</b></summary>
 
 - После обновления Telegram или Windows мод может сломаться, пока его не поправят. Если что-то выглядит не так, выключите мод.
 - В Telegram ещё возможны мелкие огрехи, например по краям кнопок поверх картинок.
 - Моды даются как есть, без гарантий.
+
+</details>
 
 ## Лицензия и благодарности
 

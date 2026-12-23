@@ -1,14 +1,26 @@
-# Sultan Glass Mods
+<p align="center">
+  <img src="images/banner.png" alt="Sultan Glass Mods" width="100%">
+</p>
 
-**See-through Telegram, menus, Settings, Task Manager and more for Windows 11.** A set of [Windhawk](https://windhawk.net) mods.
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows%2011-2B5278?style=flat-square" alt="Windows 11">
+  <a href="https://windhawk.net"><img src="https://img.shields.io/badge/Windhawk-1.7.3%2B-3B73A3?style=flat-square&labelColor=1D2D3F" alt="Windhawk 1.7.3+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-3B73A3?style=flat-square&labelColor=1D2D3F" alt="GPL-3.0"></a>
+</p>
 
-**English** · [Русский](README.ru.md)
+<p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a></p>
 
-![Telegram before and after](images/telegram-before-after.png)
+<p align="center">Twelve <a href="https://windhawk.net">Windhawk</a> mods for Telegram, Discord, menus, Settings, Task Manager and the taskbar.<br>Backgrounds become see-through, text stays sharp. Take only the ones you like.</p>
 
-*Left: Telegram's usual dark theme. Right: with the mod. The chat and the wallpaper are drawn for this picture, the colors come from the mod itself.*
+<p align="center"><a href="#mods">Mods</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#details">Details</a> &nbsp;·&nbsp; <a href="#license-and-credits">License and credits</a></p>
 
-## What's inside
+<p align="center">
+  <img src="images/telegram-before-after.png" alt="Telegram" width="100%">
+  <br>
+  <sub>Left: the usual dark theme. Right: with the mod. The chat and the wallpaper are drawn, the colors come from the mod itself.</sub>
+</p>
+
+## Mods
 
 ### Made for this collection
 
@@ -21,7 +33,7 @@
 | [Quick Settings Brightness](mods/quick-brightness-sultan.wh.cpp) | Brightness slider for an external monitor above the volume (Win+A). The monitor must support DDC/CI |
 | [Tray Bin Beside Network](mods/tray-bin-sultan.wh.cpp) | Keeps the MiniBin recycle bin icon next to the network icon |
 | [Plain Folders](mods/plain-folders-sultan.wh.cpp) | Folders keep their own icon at every size, without a preview of their contents |
-| [Folder Sound](mods/folder-sound-sultan.wh.cpp) | Sounds for new folder windows, Refresh, typing, the mouse wheel and windows. [Read the note](#folder-sound) |
+| [Folder Sound](mods/folder-sound-sultan.wh.cpp) | Sounds for new folder windows, Refresh, typing, the mouse wheel and windows. Notices key presses to play a sound, [does not save or send them](#details) |
 
 ### Changed versions of other people's mods
 
@@ -36,12 +48,6 @@ The main work here belongs to the original authors. If the original is enough fo
 
 Please report problems with these versions here, not to the original authors.
 
-## Requirements
-
-- Windows 11, 64-bit. Tested on one computer with Windows 11 Pro, build 26300. Other builds may differ.
-- [Windhawk](https://windhawk.net) 1.7.3 or newer.
-- Transparency effects turned on: Settings → Personalization → Colors.
-
 ## Installation
 
 Take only the mods you like. They work separately.
@@ -50,13 +56,25 @@ Take only the mods you like. They work separately.
 2. Open a mod in the [mods](mods) folder and press **Copy raw file**.
 3. In Windhawk press **Create a New Mod**, delete the example and paste the code.
 4. Press **Compile Mod**, then **Exit Editing Mode**.
-5. If the mod has a file in the next section, paste its text in the mod's **Advanced** tab, under **Mod settings**, and save.
+5. If the mod has a file in the [Details](#details), paste its text in the mod's **Advanced** tab, under **Mod settings**, and save.
 
 If the original of a changed mod is already installed, disable it first.
 
 **To remove:** disable or delete the mod in Windhawk. The mods don't change the files of Windows or of the programs.
 
-## Settings
+## Details
+
+<details>
+<summary><b>Requirements</b></summary>
+
+- Windows 11, 64-bit. Tested on one computer with Windows 11 Pro, build 26300. Other builds may differ.
+- [Windhawk](https://windhawk.net) 1.7.3 or newer.
+- Transparency effects turned on: Settings → Personalization → Colors.
+
+</details>
+
+<details>
+<summary><b>Ready settings</b></summary>
 
 | For | File |
 | --- | --- |
@@ -67,7 +85,10 @@ If the original of a changed mod is already installed, disable it first.
 | [Windows 11 Notification Center Styler](https://windhawk.net/mods/windows-11-notification-center-styler) (the original by m417z) | [notification-center-styler.json](settings/notification-center-styler.json) |
 | Discord, through Vencord | [discord-quickcss.css](settings/discord-quickcss.css), put it in QuickCSS and choose the acrylic window material |
 
-## Telegram colors
+</details>
+
+<details>
+<summary><b>Telegram colors</b></summary>
 
 The mod is made for Telegram Desktop's standard **Night** theme. For another theme, put its background colors in the mod's settings.
 
@@ -77,17 +98,25 @@ The small program in [tools/telegram-colors](tools/telegram-colors) (in Russian)
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -target:winexe -win32icon:tools\telegram-colors\colors.ico -out:telegram-colors.exe tools\telegram-colors\colors.cs
 ```
 
-## Folder Sound
+</details>
+
+<details>
+<summary><b>Folder Sound: privacy and sound files</b></summary>
 
 To play typing sounds, this mod notices that a key was pressed in any program. **It does not save or send which keys you press.** You can check this in [the code](mods/folder-sound-sultan.wh.cpp). An antivirus may still warn about it.
 
 No sound files are included. Put the path of your own `.wav` in the default value of `HKEY_CURRENT_USER\AppEvents\Schemes\Apps\Explorer\<event>\.Current`. The events are `Navigating`, `SultanRefresh`, `SultanTyping`, `SultanWheel`, `SultanMinimize`, `SultanRestore`, `SultanClose`, `SultanLangEn` and `SultanLangRu`. Events without a file stay silent.
 
-## Good to know
+</details>
+
+<details>
+<summary><b>Good to know</b></summary>
 
 - An update of Telegram or Windows can break a mod until it is corrected. If something looks wrong, disable the mod.
 - Small flaws are still possible in Telegram, for example at the edges of buttons over pictures.
 - The mods come without any warranty.
+
+</details>
 
 ## License and credits
 
