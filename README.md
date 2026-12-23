@@ -12,6 +12,10 @@
 
 <p align="center">Thirteen <a href="https://windhawk.net">Windhawk</a> mods for Telegram, Discord, menus, Settings, Task Manager and the taskbar.<br>Backgrounds become see-through, text stays sharp. Take only the ones you like.</p>
 
+<p align="center">
+  <a href="https://github.com/sultan-glass/Sultan-Glass-Mods/releases/latest"><img src="https://img.shields.io/badge/Download-0078D4?style=for-the-badge" alt="Download" height="36"></a>
+</p>
+
 <p align="center"><a href="#screenshots">Screenshots</a> &nbsp;·&nbsp; <a href="#mods">Mods</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#details">Details</a> &nbsp;·&nbsp; <a href="#license-and-credits">License and credits</a></p>
 
 <p align="center">

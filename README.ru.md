@@ -12,6 +12,10 @@
 
 <p align="center">Тринадцать модов <a href="https://windhawk.net">Windhawk</a> для Telegram, Discord, меню, «Параметров», Диспетчера задач и панели задач.<br>Фон становится прозрачным, буквы остаются чёткими. Берите только то, что нравится.</p>
 
+<p align="center">
+  <a href="https://github.com/sultan-glass/Sultan-Glass-Mods/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-0078D4?style=for-the-badge" alt="Скачать" height="36"></a>
+</p>
+
 <p align="center"><a href="#как-это-выглядит">Как это выглядит</a> &nbsp;·&nbsp; <a href="#моды">Моды</a> &nbsp;·&nbsp; <a href="#установка">Установка</a> &nbsp;·&nbsp; <a href="#подробности">Подробности</a> &nbsp;·&nbsp; <a href="#лицензия-и-благодарности">Лицензия и благодарности</a></p>
 
 <p align="center">
