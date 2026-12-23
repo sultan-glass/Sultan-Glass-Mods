@@ -10,7 +10,7 @@
 
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Русский</b></p>
 
-<p align="center">Двенадцать модов <a href="https://windhawk.net">Windhawk</a> для Telegram, Discord, меню, «Параметров», Диспетчера задач и панели задач.<br>Фон становится прозрачным, буквы остаются чёткими. Берите только то, что нравится.</p>
+<p align="center">Тринадцать модов <a href="https://windhawk.net">Windhawk</a> для Telegram, Discord, меню, «Параметров», Диспетчера задач и панели задач.<br>Фон становится прозрачным, буквы остаются чёткими. Берите только то, что нравится.</p>
 
 <p align="center"><a href="#как-это-выглядит">Как это выглядит</a> &nbsp;·&nbsp; <a href="#моды">Моды</a> &nbsp;·&nbsp; <a href="#установка">Установка</a> &nbsp;·&nbsp; <a href="#подробности">Подробности</a> &nbsp;·&nbsp; <a href="#лицензия-и-благодарности">Лицензия и благодарности</a></p>
 
@@ -42,6 +42,12 @@
   <sub>Контекстное меню, полоска громкости, корзина рядом со значком сети и быстрые настройки с яркостью</sub>
 </p>
 
+<p align="center">
+  <img src="images/sultan-net.png" alt="Sultan Net, окно значка сети">
+  <br>
+  <sub>Sultan Net, окно по щелчку на значок сети. Цифры и название сети выдуманы.</sub>
+</p>
+
 <p align="center"><sub>Кроме Discord, это настоящие снимки поверх нарисованных обоев. Данные аккаунта и названия программ закрашены.<br>* Мод меняет только значки папок. Само окно размывает <a href="https://github.com/Maplespe/ExplorerBlurMica">ExplorerBlurMica</a>, в набор она не входит.</sub></p>
 
 ## Моды
@@ -58,6 +64,12 @@
 | [Tray Bin Beside Network](mods/tray-bin-sultan.wh.cpp) | Корзина MiniBin стоит рядом со значком сети |
 | [Plain Folders](mods/plain-folders-sultan.wh.cpp) | Папки выглядят одинаково при любом размере, без картинки содержимого |
 | [Folder Sound](mods/folder-sound-sultan.wh.cpp) | Звуки новых окон папок, «Обновить», печати, колёсика и окон. Замечает нажатия клавиш, чтобы сыграть звук, но [не сохраняет и не отправляет их](#подробности) |
+
+### Мод со своей программой (пробная версия)
+
+| Мод | Что делает |
+| --- | --- |
+| [Internet Speed On Network Click](mods/net-click-sultan.wh.cpp) | Щелчок по значку сети открывает текущую скорость, замер и выбор между кабелем, Wi-Fi и телефоном. Работает только вместе с программой [Sultan Net](tools/sultan-net), смотрите [Подробности](#подробности) |
 
 ### Изменённые версии чужих модов
 
@@ -134,6 +146,27 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -target:winexe -win32ico
 </details>
 
 <details>
+<summary><b>Sultan Net: установка, сеть и приватность</b></summary>
+
+**Это пробная версия.** Правила переключения проходят встроенную проверку, но переключение между двумя настоящими линиями ещё не проверено.
+
+1. Скачайте репозиторий (**Code → Download ZIP**) и распакуйте.
+2. Запустите `tools\sultan-net\Install.cmd`. Он соберёт программу компилятором, который уже есть в Windows, положит её в Program Files и включит запуск при входе.
+3. Добавьте мод [Internet Speed On Network Click](mods/net-click-sultan.wh.cpp) в Windhawk, как остальные.
+
+Что программа делает на компьютере:
+
+- Работает с правами администратора: линию она выбирает через метрику интерфейса Windows. При закрытии выбор возвращается Windows.
+- Автоматическое переключение включено сразу, его можно выключить в окне. Программа может сама включить Wi-Fi и подключается только к сетям, уже сохранённым в Windows.
+- Раз в несколько секунд проверяет связь с 1.1.1.1 (Cloudflare), 8.8.8.8 (Google) и 77.88.8.8 (Яндекс).
+- Скорость меряет через серверы Cloudflare, OVH и Hetzner, это может занять сотни мегабайт. Замер начинается и сам: при открытии окна, если прошло больше 30 минут, и примерно раз в 3 часа, когда две домашние линии свободны. Телефон по USB сам не замеряется.
+- Журнал и настройки лежат в `%LOCALAPPDATA%\Sultan Net`. В журнале есть названия ваших сетей Wi-Fi. Программа его никуда не отправляет.
+
+**Удаление:** запустите `Uninstall.cmd` в той же папке и выключите мод в Windhawk.
+
+</details>
+
+<details>
 <summary><b>Полезно знать</b></summary>
 
 - После обновления Telegram или Windows мод может сломаться, пока его не поправят. Если что-то выглядит не так, выключите мод.
@@ -148,9 +181,10 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -target:winexe -win32ico
 
 Спасибо:
 
-- [m417z](https://github.com/m417z) за Windhawk и моды-стайлеры. Четыре мода набора повторяют их код доступа к элементам окна.
+- [m417z](https://github.com/m417z) за Windhawk и моды-стайлеры. Пять модов набора повторяют их код доступа к элементам окна.
 - [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB), откуда этот код пришёл (GPL-3.0).
 - [alkali210](https://github.com/alkali210) и [Andrey Gritsay](https://github.com/Andreigr0) за оригиналы модов.
+- [netswitch-tray](https://github.com/backzso/netswitch-tray), [windows-ethernet-first](https://github.com/w1zardz/windows-ethernet-first) и [windows-wifi-failover](https://github.com/Ehco/windows-wifi-failover) за идеи для Sultan Net.
 
 Это неофициальный проект. Он не связан с Telegram, Discord, Microsoft, Vencord, MiniBin и названными выше авторами. Названия программ принадлежат их владельцам.
 

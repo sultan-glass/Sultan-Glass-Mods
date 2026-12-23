@@ -10,7 +10,7 @@
 
 <p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a></p>
 
-<p align="center">Twelve <a href="https://windhawk.net">Windhawk</a> mods for Telegram, Discord, menus, Settings, Task Manager and the taskbar.<br>Backgrounds become see-through, text stays sharp. Take only the ones you like.</p>
+<p align="center">Thirteen <a href="https://windhawk.net">Windhawk</a> mods for Telegram, Discord, menus, Settings, Task Manager and the taskbar.<br>Backgrounds become see-through, text stays sharp. Take only the ones you like.</p>
 
 <p align="center"><a href="#screenshots">Screenshots</a> &nbsp;·&nbsp; <a href="#mods">Mods</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#details">Details</a> &nbsp;·&nbsp; <a href="#license-and-credits">License and credits</a></p>
 
@@ -42,6 +42,12 @@
   <sub>Context menu, volume bar, the bin beside the network icon, and quick settings with the brightness slider</sub>
 </p>
 
+<p align="center">
+  <img src="images/sultan-net.png" alt="Sultan Net, the window of the network icon">
+  <br>
+  <sub>Sultan Net, the window that opens from the network icon. The numbers and the network name are made up.</sub>
+</p>
+
 <p align="center"><sub>Except for Discord, these are real screenshots over a drawn wallpaper, from a Russian Windows. Account details and program names are painted over.<br>* The mod only changes the folder icons. The window itself is blurred by <a href="https://github.com/Maplespe/ExplorerBlurMica">ExplorerBlurMica</a>, which is not part of this set.</sub></p>
 
 ## Mods
@@ -58,6 +64,12 @@
 | [Tray Bin Beside Network](mods/tray-bin-sultan.wh.cpp) | Keeps the MiniBin recycle bin icon next to the network icon |
 | [Plain Folders](mods/plain-folders-sultan.wh.cpp) | Folders keep their own icon at every size, without a preview of their contents |
 | [Folder Sound](mods/folder-sound-sultan.wh.cpp) | Sounds for new folder windows, Refresh, typing, the mouse wheel and windows. Notices key presses to play a sound, [does not save or send them](#details) |
+
+### Mod with its own program (trial version)
+
+| Mod | What it does |
+| --- | --- |
+| [Internet Speed On Network Click](mods/net-click-sultan.wh.cpp) | A click on the network icon opens the current speed, a speed test and the choice between cable, Wi-Fi and phone. Works only together with the program [Sultan Net](tools/sultan-net), see the [Details](#details) |
 
 ### Changed versions of other people's mods
 
@@ -134,6 +146,27 @@ No sound files are included. Put the path of your own `.wav` in the default valu
 </details>
 
 <details>
+<summary><b>Sultan Net: installation, network and privacy</b></summary>
+
+**This is a trial version, in Russian only.** The rules for switching pass their built-in test, but switching between two real connections has not been tried yet.
+
+1. Download the repository (**Code → Download ZIP**) and unpack it.
+2. Run `tools\sultan-net\Install.cmd`. It builds the program with the compiler that comes with Windows, copies it to Program Files and starts it at every sign-in.
+3. Add the mod [Internet Speed On Network Click](mods/net-click-sultan.wh.cpp) in Windhawk like the others.
+
+What it does on your computer:
+
+- It runs with administrator rights, because it chooses a connection by changing the interface metric in Windows. When it closes, Windows decides again.
+- Automatic switching is on from the start. You can turn it off in the window. It can turn on Wi-Fi and joins only networks that are already saved in Windows.
+- Every few seconds it checks the connection with 1.1.1.1 (Cloudflare), 8.8.8.8 (Google) and 77.88.8.8 (Yandex).
+- Speed tests use the servers of Cloudflare, OVH and Hetzner and can use hundreds of megabytes. They also start by themselves: when you open the window, if the last one was over 30 minutes ago, and about every 3 hours when two home connections are idle. Phone connections by USB are not tested by themselves.
+- The log and the settings stay in `%LOCALAPPDATA%\Sultan Net`. The log contains the names of your Wi-Fi networks. The program does not send it anywhere.
+
+**To remove:** run `Uninstall.cmd` in the same folder and disable the mod in Windhawk.
+
+</details>
+
+<details>
 <summary><b>Good to know</b></summary>
 
 - An update of Telegram or Windows can break a mod until it is corrected. If something looks wrong, disable the mod.
@@ -148,9 +181,10 @@ The collection is published under the [GNU GPL v3](LICENSE). The original Transl
 
 Thanks to:
 
-- [m417z](https://github.com/m417z) for Windhawk and the styler mods. Four mods made here follow their code for reaching the elements of a window.
+- [m417z](https://github.com/m417z) for Windhawk and the styler mods. Five mods made here follow their code for reaching the elements of a window.
 - [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB), where that code comes from (GPL-3.0).
 - [alkali210](https://github.com/alkali210) and [Andrey Gritsay](https://github.com/Andreigr0) for the original mods.
+- [netswitch-tray](https://github.com/backzso/netswitch-tray), [windows-ethernet-first](https://github.com/w1zardz/windows-ethernet-first) and [windows-wifi-failover](https://github.com/Ehco/windows-wifi-failover) for ideas used in Sultan Net.
 
 This is an unofficial project. It is not connected with Telegram, Discord, Microsoft, Vencord, MiniBin or the authors named above. Program names belong to their owners.
 
