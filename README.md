@@ -12,13 +12,37 @@
 
 <p align="center">Twelve <a href="https://windhawk.net">Windhawk</a> mods for Telegram, Discord, menus, Settings, Task Manager and the taskbar.<br>Backgrounds become see-through, text stays sharp. Take only the ones you like.</p>
 
-<p align="center"><a href="#mods">Mods</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#details">Details</a> &nbsp;·&nbsp; <a href="#license-and-credits">License and credits</a></p>
+<p align="center"><a href="#screenshots">Screenshots</a> &nbsp;·&nbsp; <a href="#mods">Mods</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#details">Details</a> &nbsp;·&nbsp; <a href="#license-and-credits">License and credits</a></p>
 
 <p align="center">
   <img src="images/telegram-before-after.png" alt="Telegram" width="100%">
   <br>
   <sub>Left: the usual dark theme. Right: with the mod. The chat and the wallpaper are drawn, the colors come from the mod itself.</sub>
 </p>
+
+## Screenshots
+
+<p align="center">
+  <img src="images/discord.png" alt="Discord" width="100%">
+  <br>
+  <sub>Discord. This one is a drawing with the darkness and tint from the settings file, so no real chats are shown.</sub>
+</p>
+
+| Windows Settings | Media Player |
+| :---: | :---: |
+| <img src="images/settings.png" alt="Windows Settings"> | <img src="images/media-player.png" alt="Media Player"> |
+
+| Task Manager | Plain Folders* |
+| :---: | :---: |
+| <img src="images/task-manager.png" alt="Task Manager"> | <img src="images/folders.png" alt="Plain Folders*"> |
+
+<p align="center">
+  <img src="images/menu-and-taskbar.png" alt="Context menu, volume bar, and the bin beside the network icon">
+  <br>
+  <sub>Context menu, volume bar, and the bin beside the network icon</sub>
+</p>
+
+<p align="center"><sub>Except for Discord, these are real screenshots over a drawn wallpaper, from a Russian Windows. Account details and program names are painted over.<br>* The mod only changes the folder icons. The window itself is blurred by <a href="https://github.com/Maplespe/ExplorerBlurMica">ExplorerBlurMica</a>, which is not part of this set.</sub></p>
 
 ## Mods
 

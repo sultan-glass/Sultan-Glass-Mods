@@ -12,13 +12,37 @@
 
 <p align="center">Двенадцать модов <a href="https://windhawk.net">Windhawk</a> для Telegram, Discord, меню, «Параметров», Диспетчера задач и панели задач.<br>Фон становится прозрачным, буквы остаются чёткими. Берите только то, что нравится.</p>
 
-<p align="center"><a href="#моды">Моды</a> &nbsp;·&nbsp; <a href="#установка">Установка</a> &nbsp;·&nbsp; <a href="#подробности">Подробности</a> &nbsp;·&nbsp; <a href="#лицензия-и-благодарности">Лицензия и благодарности</a></p>
+<p align="center"><a href="#как-это-выглядит">Как это выглядит</a> &nbsp;·&nbsp; <a href="#моды">Моды</a> &nbsp;·&nbsp; <a href="#установка">Установка</a> &nbsp;·&nbsp; <a href="#подробности">Подробности</a> &nbsp;·&nbsp; <a href="#лицензия-и-благодарности">Лицензия и благодарности</a></p>
 
 <p align="center">
   <img src="images/telegram-before-after.png" alt="Telegram" width="100%">
   <br>
   <sub>Слева обычная тёмная тема, справа с модом. Переписка и обои нарисованы, цвета настоящие, из самого мода.</sub>
 </p>
+
+## Как это выглядит
+
+<p align="center">
+  <img src="images/discord.png" alt="Discord" width="100%">
+  <br>
+  <sub>Discord. Это рисунок с затемнением и оттенком из файла настроек, поэтому настоящей переписки здесь нет.</sub>
+</p>
+
+| Параметры Windows | Медиаплеер |
+| :---: | :---: |
+| <img src="images/settings.png" alt="Параметры Windows"> | <img src="images/media-player.png" alt="Медиаплеер"> |
+
+| Диспетчер задач | Plain Folders* |
+| :---: | :---: |
+| <img src="images/task-manager.png" alt="Диспетчер задач"> | <img src="images/folders.png" alt="Plain Folders*"> |
+
+<p align="center">
+  <img src="images/menu-and-taskbar.png" alt="Контекстное меню, полоска громкости и корзина рядом со значком сети">
+  <br>
+  <sub>Контекстное меню, полоска громкости и корзина рядом со значком сети</sub>
+</p>
+
+<p align="center"><sub>Кроме Discord, это настоящие снимки поверх нарисованных обоев. Данные аккаунта и названия программ закрашены.<br>* Мод меняет только значки папок. Само окно размывает <a href="https://github.com/Maplespe/ExplorerBlurMica">ExplorerBlurMica</a>, в набор она не входит.</sub></p>
 
 ## Моды
 
